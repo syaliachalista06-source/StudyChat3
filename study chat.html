@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten AI Web</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #4f46e5;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .chat-container {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      line-height: 1.4;
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background-color: #d1e7ff;
+    }
+
+    .ai-message {
+      align-self: flex-start;
+      background-color: #e2e8f0;
+    }
+
+    .input-container {
+      display: flex;
+      padding: 1rem;
+      background-color: #fff;
+      border-top: 1px solid #ccc;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-right: 0.5rem;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.75rem 1.25rem;
+      border: none;
+      background-color: #4f46e5;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background-color: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Asisten AI Web
+  </header>
+
+  <div class="chat-container" id="chat">
+    <div class="ai-message message">Hai! Saya asisten AI kamu. Apa yang bisa saya bantu hari ini?</div>
+  </div>
+
+  <div class="input-container">
+    <input type="text" id="userInput" placeholder="Tulis pertanyaan kamu di sini..." />
+    <button onclick="sendMessage()">Kirim</button>
+  </div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chat = document.getElementById("chat");
+      const text = input.value.trim();
+      if (text === "") return;
+
+      // Tampilkan pesan pengguna
+      const userMessage = document.createElement("div");
+      userMessage.className = "user-message message";
+      userMessage.textContent = text;
+      chat.appendChild(userMessage);
+
+      // Bersihkan input
+      input.value = "";
+
+      // Tampilkan respon AI placeholder
+      const aiResponse = document.createElement("div");
+      aiResponse.className = "ai-message message";
+      aiResponse.textContent = "Sedang memproses jawaban...";
+      chat.appendChild(aiResponse);
+
+      // Scroll otomatis ke bawah
+      chat.scrollTop = chat.scrollHeight;
+
+      // Simulasi delay dan jawaban AI
+      setTimeout(() => {
+        aiResponse.textContent = "Ini adalah contoh respon dari AI kamu. (Kamu bisa sambungkan ke OpenAI API di sini)";
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
